@@ -23,6 +23,16 @@ python3 -m echopairs --journal /tmp/echo-shift.db request GET '/model?cycle=harb
 
 `request` and `serve` share the same routes. Use `/audit` to inspect evidence and capture counts, `/schedules` for temperature comparisons, or `/scoreboard` for training and field outcomes.
 
+## Round chain acceptance
+
+The preparation parity, cutoff distinction, sample-usage allocation, idempotent restart replay and cross-entry guard are exercised end to end by:
+
+```bash
+python3 scripts/accept_chain.py
+```
+
+The script compares `fixtures/relay-plan.json` with `fixtures/split-plan.json` (item-by-item, reordered ranks and dirty padding), distinguishes `fixtures/early-link.json` (approval tick outside the cutoff), then runs a real allocation, training (`fixtures/harbor-train.json` -> `marina-easy`), witness (`fixtures/ridge-witness.json` -> `ridge-hard`), a CLI-process restart replay of the original training, and the rejected cross-entry claim on the occupied witness sample. New chain routes: `POST /allocation`, `GET /allocation`, `GET /rounds`; round-bound `/training` and `/witness` accept `round` and `idempotency_key`. See `docs/SPEC.md` and `docs/OPERATIONS.md` for the contract and commands.
+
 ## Optional deployment
 
 ```bash

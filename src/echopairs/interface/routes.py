@@ -4,6 +4,7 @@ import sqlite3
 from ..field.service import audit, capture_quality, compare_captures, compare_numeric_after_repack, provenance, relation_history
 from ..observations.service import profile
 from ..plans.service import candidate_effects, compare_subsets, dry_run_payload, evaluate_curve, prepare, schedules, score_margins, timeline
+from ..rounds.contracts import RoundConflict
 from ..trainer.service import Trainer
 from .contracts import query_count, request_layout, split_target
 
@@ -20,6 +21,8 @@ class Terminal:
             with closing(sqlite3.connect(self.journal, timeout=3)) as connection:
                 connection.execute('PRAGMA journal_mode=WAL')
                 return dispatch(method, endpoint, query, body, Trainer(connection))
+        except RoundConflict as exc:
+            return 409, {'status': 'conflict', 'detail': str(exc)}
         except ValueError as exc:
             return 400, {'status': 'invalid', 'detail': str(exc)}
         except KeyError as exc:
@@ -41,6 +44,9 @@ def dispatch(method, endpoint, query, body, trainer):
         'GET /plan': lambda: trainer.main(query.get('name')),
         'GET /plans': lambda: trainer.list(cycle),
         'POST /plan': lambda: trainer.register(body),
+        'POST /allocation': lambda: trainer.allocate(body),
+        'GET /allocation': lambda: trainer.allocation_view(query.get('name'), query.get('round')),
+        'GET /rounds': lambda: trainer.rounds(cycle, query_count(query, 'limit', 100)),
         'POST /training': lambda: trainer.execute('train', body),
         'POST /witness': lambda: trainer.execute('witness', body),
         'POST /preview': lambda: prepare(body),

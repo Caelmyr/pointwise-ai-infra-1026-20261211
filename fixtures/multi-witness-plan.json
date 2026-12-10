@@ -1,0 +1,97 @@
+{
+  "cycle": "harbor-language",
+  "pair": {
+    "anchor": "radio-call",
+    "positive": "interval"
+  },
+  "observations": {
+    "width": 2,
+    "samples": [
+      {
+        "rank": "rank-0000",
+        "rows": [
+          {
+            "id": "radio-call",
+            "vector": [
+              1.0,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "deck",
+            "witnessed": false
+          },
+          {
+            "id": "interval",
+            "vector": [
+              2.0,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "deck",
+            "witnessed": false
+          },
+          {
+            "id": "interval-alias",
+            "vector": [
+              4.0,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "shore",
+            "witnessed": false
+          },
+          null
+        ],
+        "mask": "1110"
+      },
+      {
+        "rank": "rank-0001",
+        "rows": [
+          {
+            "id": "ridge-hard",
+            "vector": [
+              1.0,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "ridge",
+            "witnessed": true
+          },
+          {
+            "id": "ridge-second",
+            "vector": [
+              0.5,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "ridge-north",
+            "witnessed": true
+          },
+          {
+            "id": "marina-easy",
+            "vector": [
+              -2.0,
+              0.0
+            ],
+            "quality": 1.0,
+            "station": "marina",
+            "witnessed": false
+          },
+          null
+        ],
+        "mask": "1110"
+      }
+    ]
+  },
+  "cutoff": 4,
+  "links": [
+    {
+      "a": "interval",
+      "b": "interval-alias",
+      "observed": 4,
+      "reviewer": "shore-review",
+      "approved": true
+    }
+  ],
+  "name": "relay-cohort"
+}

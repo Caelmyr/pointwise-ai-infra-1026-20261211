@@ -23,11 +23,13 @@ class Delivery:
     before: Tower
     current: Tower
     metrics: dict
+    round_id: str | None = None
 
     def document(self):
         return {
             'plan': self.plan,
             'action': self.action,
+            'round': self.round_id,
             'used': list(self.used),
             'before': self.before.document(),
             'current': self.current.document(),
