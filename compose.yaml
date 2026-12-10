@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:21283:8080"
+    volumes:
+      - relay-log:/journal
+volumes:
+  relay-log:
